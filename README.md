@@ -28,7 +28,9 @@ computational intelligence.
 
 - [Brand assets](brand-assets/): AETHER and AION logos, usage guidance, color
   palette and a comparison sheet.
-- [Architecture](#system-architecture): the intended system boundaries,
+- [Documentation](docs/): architecture, interfaces, security, deployment,
+  development and roadmap guidance.
+- [Architecture](#5-system-architecture): intended system boundaries,
   components and ecosystem.
 
 There are no application installation, configuration, build or run commands
@@ -256,7 +258,137 @@ currently active.
 These principles describe intended design direction, not implemented
 controls, certifications or operational guarantees.
 
-## 10. Future expansion
+## 10. Technology strategy
+
+AETHER is intended to support Arybit's multi-language engineering environment.
+Technology choices should follow component responsibilities and operational
+constraints rather than being mandated across the platform. Potential options
+include:
+
+| Area | Candidate technologies |
+| --- | --- |
+| AI services and orchestration | Python, FastAPI |
+| Enterprise and existing backend integrations | PHP, Java |
+| Interfaces and application services | JavaScript, TypeScript |
+| Relational persistence | MySQL, PostgreSQL |
+| Caching and task coordination | Redis |
+| Vector retrieval | Qdrant |
+| Object storage | MinIO |
+| Model execution | Ollama, vLLM |
+| Containers and orchestration | Docker; Kubernetes where justified |
+| Gateway and routing | Traefik where applicable |
+
+These are options for evaluation, not selected dependencies or a commitment
+to install every technology. Prefer open interfaces, portability and explicit
+dependency boundaries to reduce unnecessary vendor lock-in.
+
+## 11. API and integration principles
+
+The conceptual AETHER interface areas are platform, infrastructure, compute,
+knowledge, agents and governance APIs, plus an integration boundary to AION
+for inference, reasoning, runtime and distributed execution. Applications
+should consume documented interfaces rather than depend on internal
+implementation details.
+
+Future APIs should define versioning, authentication and authorization,
+request and response conventions, error handling, health reporting, service
+discovery, rate limiting, auditability, documentation and backward
+compatibility. No endpoint is specified as operational by this architecture.
+See [API standards](docs/api/api-standards.md) and
+[integration architecture](docs/architecture/integration-architecture.md).
+
+## 12. Security and governance
+
+Security is an architectural requirement, not a claim of existing controls.
+Design work should address least privilege, role-based access, service
+authentication, secrets management, encryption in transit and at rest,
+tenant isolation, audit trails, data residency, private networking and
+security monitoring. Air-gapped deployment is a design target to assess,
+not a currently supported deployment mode.
+
+See the [security documentation](docs/security/) for proposed boundaries and
+topics. There is no production deployment or security certification defined
+by this repository.
+
+## 13. Deployment models
+
+The architecture targets cloud, private, hybrid, on-premises, edge and
+distributed-compute environments. These are models to design and validate,
+not deployment options currently delivered by this repository. AETHER should
+not require a single cloud provider; deployment decisions must account for
+security, operations, data residency, connectivity and resource constraints.
+
+See the [deployment documentation](docs/deployment/).
+
+## 14. Repository structure
+
+This repository is the proposed foundational AETHER platform repository.
+Documentation lives in [`docs/`](docs/); brand assets live in
+[`brand-assets/`](brand-assets/). Platform, service, orchestration,
+infrastructure, interface, integration and test boundaries are documented
+without adding empty directories or placeholder implementations.
+
+```text
+.
+├── docs/
+│   ├── architecture/
+│   ├── api/
+│   ├── security/
+│   ├── deployment/
+│   ├── development/
+│   └── roadmap/
+├── platform/
+├── services/
+├── orchestration/
+├── infrastructure/
+├── interfaces/
+├── integrations/
+│   ├── aion/
+│   ├── aarab/
+│   ├── geoaltersense/
+│   └── dios/
+├── tests/
+├── brand-assets/
+├── .github/
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+└── SECURITY.md
+```
+
+These area READMEs explain intended boundaries; no service code or empty
+component placeholders have been added.
+
+Potential future repositories in the `Arybit-Super-Intelligence`
+organization are described under [Repository architecture](#6-repository-architecture);
+their proposal does not imply they have been created.
+
+## 15. Development and quality
+
+There is no application build, runtime, or test suite in this repository yet.
+Documentation contributions should distinguish implemented behavior from
+proposals, keep internal links valid and document relevant security and
+operational assumptions. A GitHub Actions workflow checks local Markdown
+links. Software-specific coding, testing and environment standards are
+outlined as guidance, not as evidence of an existing development toolchain.
+
+See [contributing](CONTRIBUTING.md) and the [development guide](docs/development/).
+
+## 16. Roadmap
+
+This sequence is planning guidance, not a delivery commitment:
+
+1. Establish architecture, documentation conventions and system boundaries.
+2. Select an initial platform scope, technology stack and service contracts.
+3. Implement and validate a minimal platform capability with focused tests.
+4. Define and implement the AION integration boundary.
+5. Add knowledge, agent, governance and infrastructure capabilities based on
+   validated requirements.
+6. Validate supported deployment models, security controls and operational
+   readiness before making support claims.
+
+See the [roadmap](docs/roadmap/).
+
+## 17. Future expansion
 
 The AETHER/AION architecture is intended to accommodate future developments
 in:
@@ -271,7 +403,7 @@ in:
 The architecture should evolve without compromising the separation between
 infrastructure and intelligence execution.
 
-## 11. Strategic vision
+## 18. Strategic vision
 
 AETHER establishes the infrastructure through which intelligent systems can
 be built, deployed, connected and operated. AION provides the computational
@@ -281,7 +413,7 @@ ecosystem.
 
 **Matter → Energy → Intelligence → Prosperity.**
 
-## Development
+## 19. Development details
 
 There is no application build or test workflow in this repository yet.
 Contributions to architecture and documentation should:
@@ -297,7 +429,7 @@ When implementation code and its toolchain are added, this section should be
 updated with actual prerequisites, setup steps, test commands and supported
 development workflows.
 
-## Security
+## 20. Security
 
 Do not submit secrets, credentials, personal data or sensitive operational
 details in issues or pull requests. This architecture repository does not
@@ -305,15 +437,22 @@ define a security policy or supported product deployment. Report suspected
 security issues through a private channel designated by Arybit Technologies;
 do not publish exploit details in a public issue.
 
-## Intellectual property
+See [SECURITY.md](SECURITY.md) for reporting guidance.
+
+## 21. Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution scope, architecture
+decision records and review expectations.
+
+## 22. Ownership and licensing
 
 This repository is part of Arybit Super Intelligence, developed under Arybit
-Technologies. No open-source license is currently declared here. Unless a
-license is added, do not assume permission to reuse, distribute or
-commercially exploit repository materials. Third-party materials, if
-introduced, remain subject to their own licenses and terms.
+Technologies. No license has been selected or declared; no `LICENSE` file is
+included. Do not assume permission to reuse, distribute or commercially
+exploit repository materials. Third-party materials, if introduced, remain
+subject to their own licenses and terms.
 
-## Brand resources
+## 23. Brand resources
 
 - [AETHER logo assets](brand-assets/aether/)
 - [AION logo assets](brand-assets/aion/)

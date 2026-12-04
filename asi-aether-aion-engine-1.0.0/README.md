@@ -9,12 +9,9 @@ that every configured capability is enabled.
 ## Current implementation
 
 The primary request handler and route dispatch are in [`../index.php`](../index.php).
-[`../public/index.php`](../public/index.php) forwards public-document-root
-requests to that entry point. [`../autoload.php`](../autoload.php) provides a
-repository-local loader for the `Arybit\Core\` namespace. Apache rewrites,
-environment-file blocking, log-file access denial, and directory-index
-configuration are described by [`../.htaccess`](../.htaccess); effective
-behavior depends on server configuration.
+Apache rewrites, environment-file blocking, log-file access denial, and
+directory-index configuration are described by [`../.htaccess`](../.htaccess);
+effective behavior depends on server configuration.
 
 The application is an implemented PHP gateway with source for health routes,
 provider/model and chat proxies, streaming and chunked chat, AARAB endpoints,
@@ -28,8 +25,6 @@ prove that a feature is enabled, reachable, or production-ready.
 | Source path | Responsibilities visible in this checkout |
 | --- | --- |
 | `../index.php` | Request validation, CORS and OPTIONS handling, session setup, route matching, authentication/context, and response dispatch |
-| `../autoload.php` | Maps `Arybit\Core\` classes to PHP files rooted in the repository |
-| `../public/index.php` | Public entry-point wrapper that requires the root gateway |
 | `../Config/` | Runtime configuration, database access, and vertical configuration |
 | `../Gateway/` | Provider clients, orchestration, DTOs, and gateway exceptions |
 | `../Services/Cache/` | Redis client |

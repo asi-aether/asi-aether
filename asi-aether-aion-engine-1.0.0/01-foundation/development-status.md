@@ -10,8 +10,7 @@ authentication logic, vertical context, rate limiting, feature gates, and
 dispatch. `Gateway/` contains provider/orchestration code; `Services/` contains
 support for memory, retrieval, media, storage, cache, logging, resilience,
 security, and integrations. `Config/` provides runtime configuration and
-database-related code. `public/index.php`, `autoload.php`, and `.htaccess`
-provide supporting entry-point, class-loading, and Apache behavior.
+database-related code. `.htaccess` provides Apache rewrite and access behavior.
 
 The repository includes `tests/HealthEndpointTest.php` and
 `tests/LoggerTest.php`. Their presence does not establish that they pass or that

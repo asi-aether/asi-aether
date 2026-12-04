@@ -4,9 +4,8 @@
 
 ## Application boundary
 
-The request entry point is the root `index.php`. The public web-root wrapper
-`public/index.php` requires it, while `.htaccess` rewrites non-file and
-non-directory requests to the root entry point. The gateway class in
+The request entry point is the root `index.php`. `.htaccess` rewrites non-file
+and non-directory requests to the root entry point. The gateway class in
 `index.php` validates the request, normalizes paths, handles health/internal
 routes, resolves vertical context, authenticates the request, establishes
 access context, applies rate limits and selected feature gates, then dispatches
@@ -22,7 +21,7 @@ process topology.
 ```mermaid
 flowchart LR
     CLIENT["HTTP client"]
-    ENTRY["public/index.php / index.php"]
+    ENTRY["index.php"]
     CONFIG["Config and request policy"]
     DISPATCH["Gateway route dispatch"]
     PROVIDERS["Gateway provider clients and orchestration"]
@@ -47,8 +46,6 @@ boundaries, deployed instances, or successful external connectivity.
 | Configuration and database access | `Config/` |
 | Provider clients, orchestration, DTOs, and gateway errors | `Gateway/` |
 | Logging, security, cache, retrieval, memory, media, storage, and resilience | `Services/` |
-| Public entry-point wrapper | `public/index.php` |
-| Namespace autoloading | `autoload.php` |
 
 ## Boundaries and cautions
 

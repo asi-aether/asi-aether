@@ -1,6 +1,16 @@
 # AION–AETHER Integration Contract
 
-**Status: Proposed; no production endpoints, credentials, or live integration are defined.**
+**Status: Production target URLs are configured; deployment and live connectivity are not verified here.**
+
+## Production target URLs
+
+- AETHER gateway: `https://aether-aion-engine.arybit.co.ke`
+- AION inference service used by `AionClient`:
+  `https://aion-engine.arybit.co.ke`
+
+These are configured production destinations, not evidence that either endpoint
+is reachable or that the integration has been validated in production. Runtime
+credentials and environment-specific settings remain external configuration.
 
 ## Complementary responsibilities
 
@@ -72,7 +82,8 @@ Integrated and standalone behavior must state which provider supplies each contr
 
 Delegated identity format, token audience/expiry, service discovery, event transport,
 data residency, tenant model, and responsibility for durable workload state require
-joint maintainer and security review. No production URL is defined here.
+joint maintainer and security review. The URLs above identify production
+destinations only; live integration remains unverified.
 
 Related: [ADR-0002](../02-architecture/architectural-decisions/ADR-0002-aion-aether-boundary.md),
 [service contracts](../05-interfaces/service-contracts.md), [security](../07-security/README.md).

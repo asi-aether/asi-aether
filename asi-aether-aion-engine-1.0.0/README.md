@@ -57,6 +57,12 @@ establishes access context, applies tenant/user rate limiting, and checks
 configuration gates for selected capabilities. Treat those as source-defined
 behavior and review the complete call path before describing access guarantees.
 
+The Sheets source routes include `GET /sheets/health`, `GET /sheets/test`,
+`POST /sheets/read`, `POST /sheets/analyze`, `POST /sheets/report`, and
+`GET /sheets/diagnostics`. The read and analyze routes use the authenticated
+user's Google Sheets credentials; all Sheets routes remain subject to the
+`SHEETS_ENABLED` capability gate, which fails closed when unset.
+
 ## Interpreting the rest of this documentation
 
 The architecture, engine-domain, intelligence, interface, security, integration,

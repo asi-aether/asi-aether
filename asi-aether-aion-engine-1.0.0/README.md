@@ -52,6 +52,15 @@ coding-agent workflows, dashboards, title generation, and Sheets integration.
 Exact methods and paths should be taken from the route table in source rather
 than inferred from this summary.
 
+The Engine retains an authenticated `POST /strata/missions` route for existing
+clients to proxy supported owner-scoped mission actions to the Strata API.
+Configure `AION_STRATA_API_URL` with the HTTPS Strata API origin and
+`AUTH_USERINFO_URL` with Keystone's HTTPS `/users/me` endpoint. The Aether
+AION Atlas source now uses Keystone's authenticated
+`POST /users/me/strata/missions` route for Strata persistence; browser clients
+must never call Strata directly. See
+[`06-integration/application-integration.md`](06-integration/application-integration.md).
+
 The gateway also resolves a vertical context, validates the user profile,
 establishes access context, applies tenant/user rate limiting, and checks
 configuration gates for selected capabilities. Treat those as source-defined
